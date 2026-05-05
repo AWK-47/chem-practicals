@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AQA Chemistry — All 12 Required Practicals</title>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body { background: #0b0f18; color: #e2e8f0; font-family: Georgia, 'Times New Roman', serif; }
+    #root { min-height: 100vh; }
+    ::-webkit-scrollbar { height: 4px; width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 2px; }
+    button { outline: none; }
+    table { border-collapse: collapse; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script>
+    const { useState } = React;
+const practicals = [{
+  id: "p1",
+  num: 1,
+  label: "Acid-Base Titration",
+  emoji: "💧",
+  color: "#60a5fa",
+  dark: "#071526",
+  year: "Y12"
+}, {
+  id: "p2",
+  num: 2,
+  label: "Enthalpy Change",
+  emoji: "🔥",
+  color: "#fb923c",
+  dark: "#1c0800",
+  year: "Y12"
+}, {
+  id: "p3",
+  num: 3,
+  label: "Rate vs Temperature",
+  emoji: "🌡",
+  color: "#facc15",
+  dark: "#1a1000",
+  year: "Y12"
+}, {
+  id: "p4",
+  num: 4,
+  label: "Ion Tests (Inorganic)",
+  emoji: "🔬",
+  color: "#4ade80",
+  dark: "#022c16",
+  year: "Y12"
+}, {
+  id: "p5",
+  num: 5,
+  label: "Distillation",
+  emoji: "⚗",
+  color: "#c084fc",
+  dark: "#150a2a",
+  year: "Y12"
+}, {
+  id: "p6",
+  num: 6,
+  label: "Organic Functional Groups",
+  emoji: "🧪",
+  color: "#f87171",
+  dark: "#1c0303",
+  year: "Y12"
+}, {
+  id: "p7",
+  num: 7,
+  label: "Rate Methods",
+  emoji: "⏱",
+  color: "#34d399",
+  dark: "#022018",
+  year: "Y13"
+}, {
+  id: "p8",
+  num: 8,
+  label: "Electrochemical Cell EMF",
+  emoji: "⚡",
+  color: "#fbbf24",
+  dark: "#1a1200",
+  year: "Y13"
+}, {
+  id: "p9",
+  num: 9,
+  label: "pH Titration Curves",
+  emoji: "📈",
+  color: "#67e8f9",
+  dark: "#031418",
+  year: "Y13"
+}, {
+  id: "p10",
+  num: 10,
+  label: "Organic Synthesis",
+  emoji: "🔭",
+  color: "#a78bfa",
+  dark: "#13082a",
+  year: "Y13"
+}, {
+  id: "p11",
+  num: 11,
+  label: "Transition Metal Ion Tests",
+  emoji: "🌈",
+  color: "#fb923c",
+  dark: "#1c0800",
+  year: "Y13"
+}, {
+  id: "p12",
+  num: 12,
+  label: "TLC Chromatography",
+  emoji: "🎨",
+  color: "#f472b6",
+  dark: "#1c0510",
+  year: "Y13"
+}];
+function hexRgb(h) {
+  const r = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(h);
+  return r ? `${parseInt(r[1], 16)},${parseInt(r[2], 16)},${parseInt(r[3], 16)}` : "200,200,200";
+}
+
+// ── UI primitives ──────────────────────────────────────────────────────────
+const Tag = ({
+  t,
+  c
+}) => /*#__PURE__*/React.createElement("span", {
+  style: {
+    background: `rgba(${hexRgb(c)},0.15)`,
+    color: c,
+    padding: "2px 9px",
+    borderRadius: 20,
+    fontSize: "0.73em",
+    fontWeight: 700,
+    marginRight: 5
+  }
+}, t);
+const SH = ({
+  t,
+  c
+}) => /*#__PURE__*/React.createElement("h3", {
+  style: {
+    color: c,
+    fontFamily: "Georgia,serif",
+    fontSize: "1.05em",
+    fontWeight: 700,
+    margin: "22px 0 10px",
+    paddingBottom: 5,
+    borderBottom: "1px solid rgba(255,255,255,0.08)"
+  }
+}, t);
+const InfoBox = ({
+  c,
+  bg,
+  children
+}) => /*#__PURE__*/React.createElement("div", {
+  style: {
+    background: bg,
+    border: `1px solid rgba(${hexRgb(c)},0.3)`,
+    borderRadius: 8,
+    padding: "10px 14px",
+    marginBottom: 14,
+    fontSize: "0.85em",
+    lineHeight: 1.7,
+    color: `rgba(${hexRgb(c)},1)`
+  }
+}, children);
+const Steps = ({
+  items,
+  c,
+  start = 1
+}) => /*#__PURE__*/React.createElement("ol", {
+  style: {
+    listStyle: "none",
+    padding: 0,
+    margin: 0
+  }
+}, items.map((s, i) => /*#__PURE__*/React.createElement("li", {
+  key: i,
+  style: {
+    display: "flex",
+    gap: 10,
+    marginBottom: 8,
+    alignItems: "flex-start"
+  }
+}, /*#__PURE__*/React.createElement("span", {
+  style: {
+    background: `rgba(${hexRgb(c)},0.18)`,
+    color: c,
+    minWidth: 24,
+    height: 24,
+    borderRadius: "50%",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    fontSize: "0.72em",
+    fontWeight: 700,
+    flexShrink: 0,
+    marginTop: 1
+  }
+}, i + start), /*#__PURE__*/React.createElement("span", {
+  style: {
+    color: "#cbd5e1",
+    fontSize: "0.84em",
+    lineHeight: 1.65
+  }
+}, s))));
+const Obs = ({
+  items
+}) => /*#__PURE__*/React.createElement("div", {
+  style: {
+    background: "rgba(253,230,138,0.05)",
+    border: "1px solid rgba(253,230,138,0.18)",
+    borderRadius: 7,
+    padding: "10px 14px",
+    marginBottom: 12
+  }
+}, /*#__PURE__*/React.createElement("div", {
+  style: {
+    color: "#fde68a",
+    fontWeight: 700,
+    fontSize: "0.8em",
+    marginBottom: 6
+  }
+}, "\uD83D\uDC41 KEY OBSERVATIONS"), items.map((obs, i) => /*#__PURE__*/React.createElement("div", {
+  key: i,
+  style: {
+    display: "flex",
+    gap: 8,
+    marginBottom: 5,
+    alignItems: "flex-start"
+  }
+}, /*#__PURE__*/React.createElement("span", {
+  style: {
+    color: "#fde68a",
+    fontSize: "0.8em",
+    flexShrink: 0,
+    marginTop: 2
+  }
+}, "\u2022"), /*#__PURE__*/React.createElement("span", {
+  style: {
+    color: "#fde68a",
+    fontSize: "0.82em",
+    lineHeight: 1.6
+  }
+}, obs))));
+const Errors = ({
+  items
+}) => /*#__PURE__*/React.createElement("div", {
+  style: {
+    background: "rgba(248,113,113,0.05)",
+    border: "1px solid rgba(248,113,113,0.18)",
+    borderRadius: 7,
+    padding: "10px 14px",
+    marginBottom: 12
+  }
+}, /*#__PURE__*/React.createElement("div", {
+  style: {
+    color: "#fca5a5",
+    fontWeight: 700,
+    fontSize: "0.8em",
+    marginBottom: 6
+  }
+}, "\u26A0 SOURCES OF ERROR / IMPROVEMENTS"), items.map((e, i) => /*#__PURE__*/React.createElement("div", {
+  key: i,
+  style: {
+    display: "flex",
+    gap: 8,
+    marginBottom: 5,
+    alignItems: "flex-start"
+  }
+}, /*#__PURE__*/React.createElement("span", {
+  style: {
+    color: "#f87171",
+    fontSize: "0.8em",
+    flexShrink: 0,
+    marginTop: 2
+  }
+}, "\u2192"), /*#__PURE__*/React.createElement("span", {
+  style: {
+    color: "#fca5a5",
+    fontSize: "0.82em",
+    lineHeight: 1.6
+  }
+}, e))));
+const ExamQ = ({
+  items,
+  c
+}) => /*#__PURE__*/React.createElement("div", {
+  style: {
+    background: "rgba(255,255,255,0.03)",
+    border: "1px solid rgba(255,255,255,0.08)",
+    borderRadius: 7,
+    padding: "10px 14px",
+    marginBottom: 12
+  }
+}, /*#__PURE__*/React.createElement("div", {
+  style: {
+    color: c,
+    fontWeight: 700,
+    fontSize: "0.8em",
+    marginBottom: 8
+  }
+}, "\uD83D\uDCDD COMMON EXAM POINTS"), items.map((q, i) => /*#__PURE__*/React.createElement("div", {
+  key: i,
+  style: {
+    marginBottom: 8,
+    paddingBottom: 8,
+    borderBottom: i < items.length - 1 ? "1px solid rgba(255,255,255,0.06)" : "none"
+  }
+}, /*#__PURE__*/React.createElement("div", {
+  style: {
+    color: "#e2e8f0",
+    fontSize: "0.82em",
+    fontWeight: 600,
+    marginBottom: 3
+  }
+}, q.q), /*#__PURE__*/React.createElement("div", {
+  style: {
+    color: "#94a3b8",
+    fontSize: "0.79em",
+    lineHeight: 1.6
+  }
+}, q.a))));
+const Equip = ({
+  items,
+  c
+}) => /*#__PURE__*/React.createElement("div", {
+  style: {
+    marginBottom: 14
+  }
+}, /*#__PURE__*/React.createElement("div", {
+  style: {
+    color: c,
+    fontWeight: 700,
+    fontSize: "0.8em",
+    marginBottom: 7
+  }
+}, "\uD83D\uDD27 APPARATUS"), /*#__PURE__*/React.createElement("div", {
+  style: {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: 5
+  }
+}, items.map((e, i) => /*#__PURE__*/React.createElement("span", {
+  key: i,
+  style: {
+    background: "rgba(255,255,255,0.05)",
+    border: "1px solid rgba(255,255,255,0.1)",
+    padding: "3px 9px",
+    borderRadius: 5,
+    fontSize: "0.78em",
+    color: "#cbd5e1"
+  }
+}, e))));
+const Safety = ({
+  items
+}) => /*#__PURE__*/React.createElement("div", {
+  style: {
+    background: "rgba(251,191,36,0.05)",
+    border: "1px solid rgba(251,191,36,0.2)",
+    borderRadius: 7,
+    padding: "8px 12px",
+    marginBottom: 12
+  }
+}, /*#__PURE__*/React.createElement("div", {
+  style: {
+    color: "#fbbf24",
+    fontWeight: 700,
+    fontSize: "0.78em",
+    marginBottom: 5
+  }
+}, "\uD83E\uDDBA SAFETY"), /*#__PURE__*/React.createElement("div", {
+  style: {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: 4
+  }
+}, items.map((s, i) => /*#__PURE__*/React.createElement("span", {
+  key: i,
+  style: {
+    background: "rgba(251,191,36,0.1)",
+    color: "#fbbf24",
+    padding: "2px 8px",
+    borderRadius: 4,
+    fontSize: "0.76em"
+  }
+}, s))));
+const CalcBox = ({
+  title,
+  steps,
+  c
+}) => /*#__PURE__*/React.createElement("div", {
+  style: {
+    background: "rgba(255,255,255,0.03)",
+    border: `1px solid rgba(${hexRgb(c)},0.2)`,
+    borderRadius: 7,
+    padding: "10px 14px",
+    marginBottom: 12
+  }
+}, /*#__PURE__*/React.createElement("div", {
+  style: {
+    color: c,
+    fontWeight: 700,
+    fontSize: "0.8em",
+    marginBottom: 8
+  }
+}, "\uD83E\uDDEE ", title), steps.map((s, i) => /*#__PURE__*/React.createElement("div", {
+  key: i,
+  style: {
+    fontFamily: "'Courier New',monospace",
+    color: "#e2e8f0",
+    fontSize: "0.83em",
+    marginBottom: 4,
+    paddingLeft: 4,
+    borderLeft: `2px solid rgba(${hexRgb(c)},0.4)`
+  }
+}, s)));
+
+// ── Content ────────────────────────────────────────────────────────────────
+const content = {
+  p1: c => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(InfoBox, {
+    c: c,
+    bg: `rgba(${hexRgb(c)},0.06)`
+  }, /*#__PURE__*/React.createElement("b", null, "Official AQA description:"), " Make up a volumetric solution and carry out a simple acid\u2013base titration. ", /*#__PURE__*/React.createElement("b", null, "AT covered: a, d, e, f, k")), /*#__PURE__*/React.createElement(Equip, {
+    c: c,
+    items: ["250 cm³ volumetric flask", "Weighing balance (±0.001g)", "Beaker & stirring rod", "Burette (50 cm³)", "Pipette (25 cm³) + filler", "Conical flask", "White tile", "Clamp stand", "Funnel", "Wash bottle (distilled water)"]
+  }), /*#__PURE__*/React.createElement(Safety, {
+    items: ["Acid/alkali — corrosive", "Wear goggles", "Wash spills immediately"]
+  }), /*#__PURE__*/React.createElement(SH, {
+    t: "Part A \u2014 Making a Standard Solution",
+    c: c
+  }), /*#__PURE__*/React.createElement(Steps, {
+    c: c,
+    items: ["Calculate mass of solute needed: mass = moles × Mr. Weigh accurately using a balance (record to ±0.001 g).", "Dissolve solute in a small volume of distilled water in a beaker, stirring until fully dissolved.", "Transfer the solution into a 250 cm³ volumetric flask using a funnel. Rinse the beaker and funnel 3× with distilled water into the flask.", "Add distilled water up to approximately 1 cm below the graduation mark.", "Remove funnel. Use a dropping pipette to add distilled water dropwise until the bottom of the meniscus sits exactly on the graduation mark (read at eye level).", "Stopper the flask and invert 10× to mix thoroughly."]
+  }), /*#__PURE__*/React.createElement(SH, {
+    t: "Part B \u2014 Acid-Base Titration",
+    c: c
+  }), /*#__PURE__*/React.createElement(Steps, {
+    c: c,
+    items: ["Rinse the burette with the solution it will contain (acid or standard alkali). Fill above the 0.00 cm³ mark, remove the funnel, allow to drain to 0.00 cm³, remove air bubble from the tip.", "Rinse the pipette with the solution it will transfer. Use a pipette filler — never mouth-pipette. Transfer exactly 25.00 cm³ of one solution to the conical flask.", "Rinse the conical flask with distilled water only (not the solution — this would change moles). Add 2–3 drops of indicator (e.g. phenolphthalein or methyl orange).", "Place white tile under the flask. Perform a rough titration: add acid/alkali from burette quickly until colour change. Note the rough titre.", "Refill the burette to 0.00 cm³. Perform accurate titrations: add solution dropwise near the endpoint until a permanent colour change after swirling. Record titre to ±0.05 cm³.", "Repeat until two concordant readings within 0.10 cm³ of each other. Average the concordant titres."]
+  }), /*#__PURE__*/React.createElement(Obs, {
+    items: ["Phenolphthalein: pink (alkaline) → colourless (acid endpoint)", "Methyl orange: yellow (alkaline) → orange/red (acid endpoint) — avoid pink/red, that's past endpoint", "The endpoint should be a single drop causing a permanent colour change that persists for ≥30 seconds after swirling"]
+  }), /*#__PURE__*/React.createElement(CalcBox, {
+    c: c,
+    title: "Calculation",
+    steps: ["moles of known solution = concentration × volume (dm³)", "use molar ratio from equation → moles of unknown", "concentration of unknown = moles ÷ volume (dm³)", "OR: if finding Mr, use mass/moles"]
+  }), /*#__PURE__*/React.createElement(Errors, {
+    items: ["Parallax error when reading burette — always read at eye level, read bottom of meniscus for colourless solutions", "Air bubble in burette tip — must be removed before titrating or volume is overstated", "Rinsing conical flask with the solution inside (not distilled water) — changes number of moles", "Not rinsing burette/pipette with the correct solution — causes dilution and systematic error", "Taking only two titration readings — need concordant titres; minimum of 3 runs, average the concordant ones", "Using too much indicator — can mask the endpoint colour change; 2–3 drops is sufficient"]
+  }), /*#__PURE__*/React.createElement(ExamQ, {
+    c: c,
+    items: [{
+      q: "Why rinse the burette with the acid before filling it?",
+      a: "To prevent dilution of the acid solution. If the burette contained water, the concentration of acid would decrease, giving inaccurate titre values."
+    }, {
+      q: "Why rinse the conical flask with distilled water only?",
+      a: "The number of moles of substance in the flask must not change — only the volume. Adding extra solution would increase moles and give a falsely high titre."
+    }, {
+      q: "Why use a white tile?",
+      a: "To see the colour change of the indicator more clearly — the white background provides contrast."
+    }, {
+      q: "Why must titres be concordant?",
+      a: "To identify and discard anomalous results caused by procedural errors, and to ensure precision/reproducibility. AQA requires results within 0.10 cm³ of each other."
+    }, {
+      q: "What is the uncertainty in a burette reading?",
+      a: "±0.05 cm³ per reading; the titre involves two readings (initial and final), so total uncertainty = ±0.10 cm³. Percentage uncertainty = (0.10 ÷ titre) × 100%."
+    }, {
+      q: "Why use phenolphthalein for strong base / weak acid but methyl orange for strong acid / weak base?",
+      a: "The pH at equivalence point differs: strong acid/weak base gives pH <7 at equivalence (use methyl orange, range 3.1–4.4). Weak acid/strong base gives pH >7 (use phenolphthalein, range 8.3–10). Both give a sharp endpoint for strong/strong combinations."
+    }]
+  })),
+  p2: c => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(InfoBox, {
+    c: c,
+    bg: `rgba(${hexRgb(c)},0.06)`
+  }, /*#__PURE__*/React.createElement("b", null, "Official AQA description:"), " Measurement of an enthalpy change. ", /*#__PURE__*/React.createElement("b", null, "AT covered: a, d, k"), ". Typically measured for neutralisation, solution, or displacement reactions."), /*#__PURE__*/React.createElement(Equip, {
+    c: c,
+    items: ["Polystyrene cup (×2 nested)", "Cardboard/polystyrene lid", "Thermometer (±0.5°C) or digital probe", "Measuring cylinder or pipette", "Balance (±0.01 g)", "Stirring rod", "Clamp stand + boss", "Stopwatch"]
+  }), /*#__PURE__*/React.createElement(Safety, {
+    items: ["Acids/alkalis — corrosive", "NaOH — corrosive, wear goggles", "Wear lab coat"]
+  }), /*#__PURE__*/React.createElement(SH, {
+    t: "Method \u2014 Enthalpy of Neutralisation",
+    c: c
+  }), /*#__PURE__*/React.createElement(Steps, {
+    c: c,
+    items: ["Nest two polystyrene cups inside each other and place in a 250 cm³ beaker for support — reduces heat loss.", "Using a measuring cylinder (or pipette for greater accuracy), measure 25.0 cm³ of 1.0 mol dm⁻³ HCl into the cup. Place the lid with thermometer through it.", "Ensure thermometer bulb is submerged. Record the temperature of the acid every 30 s for 2 minutes — confirm it is stable.", "Measure 25.0 cm³ of 1.0 mol dm⁻³ NaOH in a separate container. Record its temperature (should match acid temperature within ±0.5°C, or average the two).", "At t = 2:00 min, quickly add the NaOH to the acid, replace lid, stir gently and record temperature every 30 s for a further 5 minutes.", "Plot a temperature–time graph. Extrapolate the cooling section back to the time of mixing to find the maximum temperature rise (ΔT)."]
+  }), /*#__PURE__*/React.createElement(CalcBox, {
+    c: c,
+    title: "Calculation",
+    steps: ["q = mcΔT  where m = total mass of solution (g), c = 4.18 J g⁻¹ K⁻¹, ΔT = temp change from graph", "Assume density of solution ≈ 1 g cm⁻³, so 50 cm³ → m = 50 g", "moles of water formed = moles of limiting reagent (e.g. 0.025 dm³ × 1.0 mol dm⁻³ = 0.025 mol)", "ΔH = −q ÷ moles   (negative sign = exothermic; add sign correctly)", "Scale to per mole: ΔH (kJ mol⁻¹) = −q(J) ÷ moles ÷ 1000"]
+  }), /*#__PURE__*/React.createElement(Obs, {
+    items: ["Temperature rises sharply after mixing if exothermic (neutralisation, displacement)", "Temperature falls if endothermic (e.g. ammonium nitrate dissolving)", "The graph shows a linear cooling curve after the maximum — extrapolate this back to the time of mixing"]
+  }), /*#__PURE__*/React.createElement(Errors, {
+    items: ["Heat loss to surroundings — use polystyrene cup (good insulator), nest two cups, use a lid. Cannot eliminate entirely → use graphical extrapolation.", "Assuming specific heat capacity of solution = water (4.18 J g⁻¹ K⁻¹) — ions in solution change this slightly.", "Assuming density of solution = 1 g cm⁻³ — slight systematic error, negligible at A-level.", "Heat absorbed by the calorimeter (cup + thermometer) — ignored at A-level, so calculated value is less negative than true value.", "Not allowing solutions to reach the same temperature before mixing — temperature difference means ΔT is miscalculated.", "Incomplete reactions (e.g. solid not fully dissolved) — gives a lower ΔT and less negative ΔH."]
+  }), /*#__PURE__*/React.createElement(ExamQ, {
+    c: c,
+    items: [{
+      q: "Why is the value of enthalpy calculated less exothermic than the literature value?",
+      a: "Heat is lost to the surroundings (polystyrene cup, thermometer, air). The measured ΔT is smaller than the true value, so q and ΔH are underestimated."
+    }, {
+      q: "Why plot a temperature-time graph and extrapolate rather than just use the maximum reading?",
+      a: "The maximum temperature is never truly reached — cooling begins before mixing is complete. Extrapolation to the time of mixing gives the temperature change that would have occurred in an ideal adiabatic system."
+    }, {
+      q: "Why use a polystyrene cup rather than a glass beaker?",
+      a: "Polystyrene is a better thermal insulator than glass, reducing heat loss to surroundings and giving a more accurate ΔT."
+    }, {
+      q: "Give two assumptions made when using q = mcΔT for a solution.",
+      a: "(1) The specific heat capacity of the solution = 4.18 J g⁻¹ K⁻¹ (same as water). (2) The density of the solution = 1 g cm⁻³ (so mass = volume numerically)."
+    }, {
+      q: "How would you adapt this method to measure enthalpy of combustion?",
+      a: "Use a spirit burner and copper calorimeter. Weigh the burner before and after. ΔH = −mcΔT ÷ moles burned. Main error: incomplete combustion and large heat losses to surroundings."
+    }]
+  })),
+  p3: c => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(InfoBox, {
+    c: c,
+    bg: `rgba(${hexRgb(c)},0.06)`
+  }, /*#__PURE__*/React.createElement("b", null, "Official AQA description:"), " Investigation of how the rate of a reaction changes with temperature. ", /*#__PURE__*/React.createElement("b", null, "AT covered: a, b, k"), ". Typical reaction: sodium thiosulfate + hydrochloric acid (the 'sulfur clock')."), /*#__PURE__*/React.createElement(Equip, {
+    c: c,
+    items: ["Conical flask (×5)", "Water bath / electric heater", "Thermometer", "Stopwatch", "Cross drawn on paper", "Measuring cylinders", "250 cm³ beakers", "Goggles"]
+  }), /*#__PURE__*/React.createElement(Safety, {
+    items: ["SO₂ produced — work in fume cupboard", "HCl — corrosive", "Na₂S₂O₃ — irritant", "Goggles essential"]
+  }), /*#__PURE__*/React.createElement(SH, {
+    t: "Method \u2014 Na\u2082S\u2082O\u2083 + HCl Temperature Investigation",
+    c: c
+  }), /*#__PURE__*/React.createElement(Steps, {
+    c: c,
+    items: ["Draw a bold cross on a piece of white paper. Place a 100 cm³ conical flask on top of it.", "Measure 10 cm³ of 0.15 mol dm⁻³ sodium thiosulfate solution into the flask. Measure 10 cm³ of 1.0 mol dm⁻³ HCl separately.", "Heat the sodium thiosulfate solution to the required temperature (e.g. 20°C, 30°C, 40°C, 50°C, 60°C) using a water bath. Allow HCl to reach the same temperature.", "Add the HCl to the thiosulfate quickly. Start the stopwatch immediately. Stir gently.", "Look down through the flask from above. Stop the stopwatch when the cross becomes just invisible through the precipitate forming.", "Record the time (t) and calculate rate ∝ 1/t. Repeat each temperature twice and average.", "Repeat for each temperature. Keep all concentrations and volumes constant — temperature is the independent variable."]
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "rgba(255,255,255,0.03)",
+      borderRadius: 7,
+      padding: "10px 14px",
+      marginBottom: 12,
+      fontSize: "0.82em",
+      color: "#cbd5e1",
+      lineHeight: 1.7
+    }
+  }, /*#__PURE__*/React.createElement("b", {
+    style: {
+      color: c
+    }
+  }, "Reaction equation:"), /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: "monospace"
+    }
+  }, "Na\u2082S\u2082O\u2083(aq) + 2HCl(aq) \u2192 2NaCl(aq) + SO\u2082(g) + S(s) + H\u2082O(l)"), /*#__PURE__*/React.createElement("br", null), "The yellow sulfur precipitate causes the cloudiness that obscures the cross. Rate \u221D 1/t (the faster the cross disappears, the faster the reaction)."), /*#__PURE__*/React.createElement(Obs, {
+    items: ["Yellow precipitate of sulfur forms and solution turns cloudy", "At higher temperatures, the cross disappears more quickly (shorter t → faster rate)", "Rate approximately doubles for every 10°C rise in temperature (Arrhenius relationship)"]
+  }), /*#__PURE__*/React.createElement(CalcBox, {
+    c: c,
+    title: "Analysis",
+    steps: ["Rate ∝ 1/t  (where t = time for cross to disappear)", "Plot: 1/t (y-axis) vs temperature (x-axis) → curved graph showing exponential increase", "OR plot ln(1/t) vs 1/T (Kelvin) → straight line (Arrhenius plot) for A-level extension", "Activation energy from Arrhenius: Ea = −gradient × R  (R = 8.314 J mol⁻¹ K⁻¹)"]
+  }), /*#__PURE__*/React.createElement(Errors, {
+    items: ["Subjective endpoint — different observers may judge when the cross disappears differently. Improve: use a light sensor/colorimeter to give an objective, quantitative measure.", "Temperature changes during the reaction — use a water bath to maintain constant temperature throughout (not just at the start).", "SO₂ is hazardous — must be carried out in a fume cupboard; small volumes minimise exposure.", "The cross criterion is subjective — use the same person for all readings, or use a light gate/data logger.", "Not allowing both solutions to equilibrate to the same temperature — mixing cold HCl with hot thiosulfate gives a lower actual temperature than intended."]
+  }), /*#__PURE__*/React.createElement(ExamQ, {
+    c: c,
+    items: [{
+      q: "Why is 1/t used as a measure of rate rather than t itself?",
+      a: "Rate is a measure of how fast the reaction proceeds. A shorter time means a faster rate, so rate is inversely proportional to time. Using 1/t gives a value that increases as rate increases, consistent with rate units."
+    }, {
+      q: "Explain in terms of collision theory why rate increases with temperature.",
+      a: "Increasing temperature increases the average kinetic energy of particles. A greater proportion of particles have energy ≥ the activation energy (Ea). There are also more frequent collisions. Both factors increase the rate of successful collisions per unit time."
+    }, {
+      q: "How could this investigation be made more accurate?",
+      a: "Use a colorimeter/light sensor to detect the endpoint objectively. Use a water bath throughout to maintain the temperature constant during the reaction. Use more temperature values for a better graph."
+    }, {
+      q: "What variables must be controlled?",
+      a: "Concentration and volume of Na₂S₂O₃ and HCl must remain constant (same number of moles each time). Only temperature changes. Also: the same person judges the endpoint; the same cross is used."
+    }, {
+      q: "Suggest why the rate does not continue to increase indefinitely with temperature for enzyme-catalysed reactions.",
+      a: "(This links the practical to biology context.) Enzymes denature above their optimum temperature — active site changes shape, substrate cannot bind. Not applicable to inorganic reactions like this one."
+    }]
+  })),
+  p4: c => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(InfoBox, {
+    c: c,
+    bg: `rgba(${hexRgb(c)},0.06)`
+  }, /*#__PURE__*/React.createElement("b", null, "Official AQA description:"), " Carry out simple test-tube reactions to identify: cations (Group 2, NH\u2084\u207A) and anions (Group 7 halide ions, OH\u207B, CO\u2083\xB2\u207B, SO\u2084\xB2\u207B). ", /*#__PURE__*/React.createElement("b", null, "AT covered: d, k")), /*#__PURE__*/React.createElement(Equip, {
+    c: c,
+    items: ["Test tubes + rack", "Dropping pipettes", "Dilute HNO₃, HCl, H₂SO₄", "NaOH solution", "AgNO₃ solution", "BaCl₂ solution", "Ammonia solution (dilute + conc)", "Bunsen burner + damp pH paper", "Safety spectacles"]
+  }), /*#__PURE__*/React.createElement(Safety, {
+    items: ["AgNO₃ — stains skin black", "BaCl₂ — toxic", "Conc NH₃ — toxic fumes, fume cupboard", "NaOH — corrosive"]
+  }), /*#__PURE__*/React.createElement(SH, {
+    t: "Cation Tests \u2014 Group 2 (Ca\xB2\u207A, Mg\xB2\u207A, Sr\xB2\u207A, Ba\xB2\u207A)",
+    c: c
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      overflowX: "auto",
+      marginBottom: 14
+    }
+  }, /*#__PURE__*/React.createElement("table", {
+    style: {
+      width: "100%",
+      borderCollapse: "collapse",
+      fontSize: "0.8em",
+      color: "#cbd5e1"
+    }
+  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", {
+    style: {
+      borderBottom: "1px solid rgba(255,255,255,0.15)"
+    }
+  }, ["Ion", "Test", "Observation", "Notes"].map(h => /*#__PURE__*/React.createElement("th", {
+    key: h,
+    style: {
+      padding: "7px 10px",
+      textAlign: "left",
+      color: c
+    }
+  }, h)))), /*#__PURE__*/React.createElement("tbody", null, [["Ca²⁺", "Add NaOH (aq)", "White precipitate of Ca(OH)₂ (sparingly soluble)", "Insoluble in excess NaOH"], ["Mg²⁺", "Add NaOH (aq)", "White precipitate of Mg(OH)₂", "Insoluble in excess NaOH"], ["Ba²⁺", "Add dilute H₂SO₄", "White precipitate of BaSO₄ (very insoluble)", "Barium test — distinctive"], ["Ca²⁺", "Flame test", "Brick-red / orange-red flame", "Use clean Pt wire, dip in HCl first"], ["Sr²⁺", "Flame test", "Crimson/scarlet flame", "Intense red"], ["Ba²⁺", "Flame test", "Green / yellow-green flame", "Pale green"], ["Mg²⁺", "Flame test", "No distinctive colour", "Mg does not give a clear flame colour"]].map((r, i) => /*#__PURE__*/React.createElement("tr", {
+    key: i,
+    style: {
+      borderBottom: "1px solid rgba(255,255,255,0.06)"
+    }
+  }, r.map((cell, j) => /*#__PURE__*/React.createElement("td", {
+    key: j,
+    style: {
+      padding: "6px 10px",
+      fontFamily: j < 2 ? "monospace" : "inherit"
+    }
+  }, cell))))))), /*#__PURE__*/React.createElement(SH, {
+    t: "Cation Test \u2014 NH\u2084\u207A",
+    c: c
+  }), /*#__PURE__*/React.createElement(Steps, {
+    c: c,
+    items: ["Add excess NaOH solution to the test sample in a test tube.", "Warm gently (do not boil — ammonia would escape too fast to test).", "Hold damp red litmus paper or damp universal indicator paper at the mouth of the test tube (not touching the solution).", "Observation: Paper turns blue (ammonia is alkaline). Pungent smell of ammonia."]
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: "monospace",
+      fontSize: "0.82em",
+      color: "#94a3b8",
+      padding: "6px 10px",
+      background: "rgba(255,255,255,0.03)",
+      borderRadius: 5,
+      marginBottom: 12
+    }
+  }, "NH\u2084\u207A(aq) + OH\u207B(aq) \u2192 NH\u2083(g) + H\u2082O(l)"), /*#__PURE__*/React.createElement(SH, {
+    t: "Anion Tests \u2014 Halide Ions (Cl\u207B, Br\u207B, I\u207B)",
+    c: c
+  }), /*#__PURE__*/React.createElement(Steps, {
+    c: c,
+    items: ["Acidify the solution with dilute nitric acid (HNO₃) — this removes CO₃²⁻ and SO₃²⁻ that would otherwise form precipitates with Ag⁺ and give false positives.", "Add silver nitrate solution (AgNO₃).", "Observe precipitate colour, then add dilute ammonia and then concentrated ammonia to confirm."]
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      overflowX: "auto",
+      marginBottom: 14
+    }
+  }, /*#__PURE__*/React.createElement("table", {
+    style: {
+      width: "100%",
+      borderCollapse: "collapse",
+      fontSize: "0.8em",
+      color: "#cbd5e1"
+    }
+  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", {
+    style: {
+      borderBottom: "1px solid rgba(255,255,255,0.15)"
+    }
+  }, ["Halide", "Precipitate with AgNO₃", "Solubility in dil. NH₃", "Solubility in conc. NH₃"].map(h => /*#__PURE__*/React.createElement("th", {
+    key: h,
+    style: {
+      padding: "7px 10px",
+      textAlign: "left",
+      color: c
+    }
+  }, h)))), /*#__PURE__*/React.createElement("tbody", null, [["Cl⁻", "White (AgCl)", "Soluble ✓", "Soluble ✓"], ["Br⁻", "Cream/pale yellow (AgBr)", "Slightly soluble / insoluble", "Soluble ✓"], ["I⁻", "Yellow (AgI)", "Insoluble ✗", "Insoluble ✗"]].map((r, i) => /*#__PURE__*/React.createElement("tr", {
+    key: i,
+    style: {
+      borderBottom: "1px solid rgba(255,255,255,0.06)"
+    }
+  }, r.map((cell, j) => /*#__PURE__*/React.createElement("td", {
+    key: j,
+    style: {
+      padding: "6px 10px",
+      fontFamily: j === 0 ? "monospace" : "inherit"
+    }
+  }, cell))))))), /*#__PURE__*/React.createElement(SH, {
+    t: "Anion Tests \u2014 OH\u207B, CO\u2083\xB2\u207B, SO\u2084\xB2\u207B",
+    c: c
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      overflowX: "auto",
+      marginBottom: 14
+    }
+  }, /*#__PURE__*/React.createElement("table", {
+    style: {
+      width: "100%",
+      borderCollapse: "collapse",
+      fontSize: "0.8em",
+      color: "#cbd5e1"
+    }
+  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", {
+    style: {
+      borderBottom: "1px solid rgba(255,255,255,0.15)"
+    }
+  }, ["Anion", "Reagent", "Observation"].map(h => /*#__PURE__*/React.createElement("th", {
+    key: h,
+    style: {
+      padding: "7px 10px",
+      textAlign: "left",
+      color: c
+    }
+  }, h)))), /*#__PURE__*/React.createElement("tbody", null, [["OH⁻", "Damp red litmus paper (or pH meter)", "Paper turns blue (alkaline pH); or use universal indicator"], ["OH⁻ (confirm)", "Add Al³⁺, Fe²⁺, or Fe³⁺ salt", "Coloured precipitate dissolves in excess NaOH only if Al(OH)₃ (amphoteric)"], ["CO₃²⁻", "Add dilute HCl", "Effervescence (CO₂ gas). Pass gas through limewater → turns milky (Ca(OH)₂ + CO₂ → CaCO₃)"], ["SO₄²⁻", "Acidify with dil. HCl, then add BaCl₂ solution", "White precipitate of BaSO₄, insoluble in excess HCl"]].map((r, i) => /*#__PURE__*/React.createElement("tr", {
+    key: i,
+    style: {
+      borderBottom: "1px solid rgba(255,255,255,0.06)"
+    }
+  }, r.map((cell, j) => /*#__PURE__*/React.createElement("td", {
+    key: j,
+    style: {
+      padding: "6px 10px",
+      fontFamily: j === 0 ? "monospace" : "inherit"
+    }
+  }, cell))))))), /*#__PURE__*/React.createElement(ExamQ, {
+    c: c,
+    items: [{
+      q: "Why is the solution acidified with HNO₃ before the AgNO₃ test for halides?",
+      a: "Carbonate (CO₃²⁻) and sulfite (SO₃²⁻) ions also form precipitates with Ag⁺. Dilute HNO₃ removes these interferents (CO₃²⁻ + 2H⁺ → CO₂ + H₂O) so only halide precipitates are observed. HCl cannot be used as it would introduce Cl⁻ ions."
+    }, {
+      q: "Why is the solution acidified with HCl before BaCl₂ in the sulfate test?",
+      a: "Carbonate ions also form a white precipitate with Ba²⁺ (BaCO₃). Dilute HCl removes carbonate first. Cannot use H₂SO₄ (would introduce SO₄²⁻) or HNO₃ (Ba(NO₃)₂ is soluble — same precipitate issue doesn't apply, but convention is HCl)."
+    }, {
+      q: "Why must the platinum wire be cleaned with HCl before a flame test?",
+      a: "Any previous contamination on the wire would give a false colour. HCl dissolves metal oxide deposits. The wire is then held in a roaring flame until no colour is observed before dipping in the test sample."
+    }, {
+      q: "What is the test for the ammonium ion?",
+      a: "Add excess NaOH solution and warm. Pungent-smelling gas (ammonia) produced. Damp red litmus turns blue. Ionic equation: NH₄⁺(aq) + OH⁻(aq) → NH₃(g) + H₂O(l)."
+    }]
+  })),
+  p5: c => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(InfoBox, {
+    c: c,
+    bg: `rgba(${hexRgb(c)},0.06)`
+  }, /*#__PURE__*/React.createElement("b", null, "Official AQA description:"), " Distillation of a product from a reaction. ", /*#__PURE__*/React.createElement("b", null, "AT covered: b, d, k"), ". Typical example: oxidation of propan-1-ol to propanal using sodium dichromate/H\u2082SO\u2084, then distilling off the aldehyde product."), /*#__PURE__*/React.createElement(Equip, {
+    c: c,
+    items: ["Round-bottomed flask", "Liebig condenser", "Distillation head / still head", "Thermometer (in flask)", "Conical flask (receiver)", "Clamp stands (×2)", "Anti-bumping granules", "Heat source (Bunsen / heating mantle)", "Retort stand + clamps", "Measuring cylinders"]
+  }), /*#__PURE__*/React.createElement(Safety, {
+    items: ["Na₂Cr₂O₇ — oxidising, toxic (carcinogen) — wear gloves", "Conc H₂SO₄ — corrosive", "Propan-1-ol — flammable, no naked flames near organic solvents", "Propanal — flammable, irritant", "Fume cupboard"]
+  }), /*#__PURE__*/React.createElement(SH, {
+    t: "Method \u2014 Distillation of Propanal",
+    c: c
+  }), /*#__PURE__*/React.createElement(Steps, {
+    c: c,
+    items: ["Set up the distillation apparatus: round-bottomed flask → distillation head → thermometer (bulb at the side arm junction) → Liebig condenser (angled down ~45°) → receiver flask in ice bath.", "Connect the condenser to cold water tap. Water flows in at the BOTTOM and exits from the TOP (counterflow maximises cooling efficiency).", "Add a few anti-bumping granules to the flask before adding any liquid.", "Place propan-1-ol and acidified sodium dichromate(VI) solution in the flask (the oxidising mixture). Alternatively, set up for oxidation under reflux first, then re-arrange for distillation.", "Heat gently. The aldehyde (propanal, bp 49°C) distils off before the alcohol (bp 97°C) — collect distillate at the correct boiling point range (read thermometer).", "Collect the distillate fraction (first fraction to come over) in the cooled receiver. Stop collection when the temperature rises significantly, indicating a different compound is distilling."]
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "rgba(255,255,255,0.03)",
+      borderRadius: 7,
+      padding: "10px 14px",
+      marginBottom: 12,
+      fontSize: "0.82em",
+      color: "#cbd5e1",
+      lineHeight: 1.7
+    }
+  }, /*#__PURE__*/React.createElement("b", {
+    style: {
+      color: c
+    }
+  }, "Key chemistry:"), /*#__PURE__*/React.createElement("br", null), "CH\u2083CH\u2082CH\u2082OH + [O] \u2192 CH\u2083CH\u2082CHO (propanal) + H\u2082O", /*#__PURE__*/React.createElement("br", null), "Na\u2082Cr\u2082O\u2087/H\u2082SO\u2084 is the oxidising agent. Cr\u2082O\u2087\xB2\u207B (orange) \u2192 Cr\xB3\u207A (green) confirms reaction occurred.", /*#__PURE__*/React.createElement("br", null), "Distillation separates propanal (bp 49\xB0C) from unreacted propan-1-ol (bp 97\xB0C) and water."), /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "rgba(255,255,255,0.03)",
+      borderRadius: 7,
+      padding: "10px 14px",
+      marginBottom: 12,
+      fontSize: "0.82em",
+      color: "#cbd5e1",
+      lineHeight: 1.7
+    }
+  }, /*#__PURE__*/React.createElement("b", {
+    style: {
+      color: c
+    }
+  }, "Reflux vs Distillation:"), /*#__PURE__*/React.createElement("br", null), "\u2022 ", /*#__PURE__*/React.createElement("b", null, "Reflux"), ": condenser is vertical. Vapours cool, condense, drip back into flask. Used to heat reaction mixture without losing volatile reagents. Used for prolonged/vigorous reactions (e.g. making carboxylic acid from alcohol).", /*#__PURE__*/React.createElement("br", null), "\u2022 ", /*#__PURE__*/React.createElement("b", null, "Distillation"), ": condenser is angled. Vapours cool and run off into a receiver. Used to separate the product from the reaction mixture by exploiting different boiling points."), /*#__PURE__*/React.createElement(Obs, {
+    items: ["Orange dichromate solution turns green as Cr₂O₇²⁻ is reduced to Cr³⁺ — confirms oxidation has occurred", "Distillate collected in first fraction has characteristic sharp/pungent smell of aldehyde", "Thermometer reading is stable while pure propanal distils; rises sharply when a different fraction begins"]
+  }), /*#__PURE__*/React.createElement(Errors, {
+    items: ["Thermometer bulb in wrong position — must be at the junction of the side arm, not in the liquid. If too low it reads liquid temperature (too high); too high and it reads cold vapour (too low).", "Water flow direction in condenser wrong — water must enter at the bottom and exit at top for counterflow cooling; reverse flow is less efficient.", "No anti-bumping granules — superheating causes violent, uneven boiling (bumping), which can break apparatus and cause spillage.", "Collecting too wide a fraction — some residual alcohol will contaminate the aldehyde. Collect a narrow temperature range.", "Sealed/closed system — never close off the receiver with a stopper; pressure build-up can cause explosion."]
+  }), /*#__PURE__*/React.createElement(ExamQ, {
+    c: c,
+    items: [{
+      q: "Why is the thermometer bulb placed at the side arm junction and not submerged in the liquid?",
+      a: "The thermometer measures the temperature of the vapour, not the liquid. The boiling point of the vapour at the side arm tells you what compound is distilling over. If it were in the liquid, it would read the liquid's temperature, which can be above the boiling point (superheating)."
+    }, {
+      q: "Why is distillation used rather than simple evaporation?",
+      a: "Distillation separates components based on different boiling points — the lower-boiling compound distils first. Simple evaporation would remove all volatile components without separating them. Distillation gives a purer product."
+    }, {
+      q: "Why must the condenser water flow from bottom to top?",
+      a: "Counterflow — water enters cold at the bottom and exits warm at the top. This maximises the temperature gradient along the condenser, making cooling more efficient than if water flowed in the same direction as the vapour."
+    }, {
+      q: "How is the purity of the distillate checked?",
+      a: "Measure the boiling point of the distillate using a thermometer. A pure compound boils at a precise, constant temperature. An impure sample boils over a range of temperatures. Compare to the known boiling point (propanal = 49°C)."
+    }, {
+      q: "Why use acidified dichromate rather than acidified KMnO₄ for this oxidation?",
+      a: "KMnO₄ is a stronger oxidising agent and would over-oxidise the aldehyde to the carboxylic acid. Acidified K₂Cr₂O₇ is a milder oxidant that stops at the aldehyde stage (when distillation removes the aldehyde as it forms)."
+    }]
+  })),
+  p6: c => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(InfoBox, {
+    c: c,
+    bg: `rgba(${hexRgb(c)},0.06)`
+  }, /*#__PURE__*/React.createElement("b", null, "Official AQA description:"), " Tests for alcohol, aldehyde, alkene and carboxylic acid. ", /*#__PURE__*/React.createElement("b", null, "AT covered: b, d, k")), /*#__PURE__*/React.createElement(Equip, {
+    c: c,
+    items: ["Test tubes + rack", "Water bath (~60°C)", "Dropping pipettes", "Tollens' reagent (freshly made)", "Fehling's solution (A + B)", "Acidified K₂Cr₂O₇", "Bromine water", "Na₂CO₃ solution", "Bunsen + tripod", "PCl₅ or Na metal (teacher demo)"]
+  }), /*#__PURE__*/React.createElement(Safety, {
+    items: ["Tollens' reagent — never store (forms explosive Ag₃N on standing)", "Bromine water — toxic, oxidising, fume cupboard", "PCl₅ — highly corrosive fumes", "K₂Cr₂O₇ — carcinogen, toxic", "Na metal — flammable, highly reactive with water"]
+  }), /*#__PURE__*/React.createElement(SH, {
+    t: "Test for Alkene \u2014 Bromine Water",
+    c: c
+  }), /*#__PURE__*/React.createElement(Steps, {
+    c: c,
+    items: ["Add a few drops of bromine water (orange/brown) to the test sample.", "Shake. Observe colour change.", "Observation: orange/brown decolourises → colourless. Confirms C=C double bond present.", "Note: aromatic compounds (e.g. benzene) do NOT decolourise bromine water under normal conditions (no UV, no catalyst) — this distinguishes alkenes from arenes."]
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: "monospace",
+      fontSize: "0.82em",
+      color: "#94a3b8",
+      padding: "6px 10px",
+      background: "rgba(255,255,255,0.03)",
+      borderRadius: 5,
+      marginBottom: 12
+    }
+  }, "C=C + Br\u2082 \u2192 C(Br)\u2013C(Br)  [electrophilic addition \u2014 1,2-dibromoalkane]"), /*#__PURE__*/React.createElement(SH, {
+    t: "Test for Aldehyde vs Ketone \u2014 Tollens' Reagent (Silver Mirror Test)",
+    c: c
+  }), /*#__PURE__*/React.createElement(Steps, {
+    c: c,
+    items: ["Prepare Tollens' reagent freshly: dissolve AgNO₃ in water, add NaOH (brown ppt of Ag₂O forms), then add dilute NH₃ dropwise until ppt just dissolves → [Ag(NH₃)₂]⁺ (diaminesilver(I) complex).", "Add a few drops of the test compound to the Tollens' reagent in a clean test tube.", "Place in a warm water bath (~60°C) for 5–10 minutes.", "Aldehyde: silver mirror (or grey/black precipitate of Ag) forms on inner test tube wall.", "Ketone: no reaction."]
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: "monospace",
+      fontSize: "0.82em",
+      color: "#94a3b8",
+      padding: "6px 10px",
+      background: "rgba(255,255,255,0.03)",
+      borderRadius: 5,
+      marginBottom: 12
+    }
+  }, "RCHO + 2[Ag(NH\u2083)\u2082]\u207A + 2OH\u207B \u2192 RCOO\u207B + 2Ag(s) + 4NH\u2083 + H\u2082O"), /*#__PURE__*/React.createElement(SH, {
+    t: "Test for Aldehyde \u2014 Fehling's Solution",
+    c: c
+  }), /*#__PURE__*/React.createElement(Steps, {
+    c: c,
+    items: ["Mix equal volumes of Fehling's A (copper sulfate, blue) and Fehling's B (sodium potassium tartrate in NaOH) in a test tube.", "Add a few drops of the test compound. Heat in boiling water bath.", "Aldehyde: blue solution → brick-red/orange-red precipitate of Cu₂O.", "Ketone: no change — solution remains blue."]
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: "monospace",
+      fontSize: "0.82em",
+      color: "#94a3b8",
+      padding: "6px 10px",
+      background: "rgba(255,255,255,0.03)",
+      borderRadius: 5,
+      marginBottom: 12
+    }
+  }, "RCHO + 2Cu\xB2\u207A (complex) + 5OH\u207B \u2192 RCOO\u207B + Cu\u2082O(s) + 3H\u2082O"), /*#__PURE__*/React.createElement(SH, {
+    t: "Test for Alcohol \u2014 Oxidation with K\u2082Cr\u2082O\u2087",
+    c: c
+  }), /*#__PURE__*/React.createElement(Steps, {
+    c: c,
+    items: ["Add acidified potassium dichromate(VI) solution (orange) to the test sample.", "Warm gently in a water bath.", "Primary or secondary alcohol: orange → green (Cr₂O₇²⁻ reduced to Cr³⁺). Alcohol is oxidised.", "Tertiary alcohol: NO colour change — tertiary alcohols cannot be oxidised by Cr₂O₇²⁻/H⁺."]
+  }), /*#__PURE__*/React.createElement(SH, {
+    t: "Test for Carboxylic Acid \u2014 Na\u2082CO\u2083",
+    c: c
+  }), /*#__PURE__*/React.createElement(Steps, {
+    c: c,
+    items: ["Add sodium carbonate solution (or sodium bicarbonate) to the test compound.", "Observation: effervescence / fizzing. Gas produced turns limewater milky (CO₂).", "This confirms a carboxylic acid (or other compound acidic enough to react with carbonate)."]
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: "monospace",
+      fontSize: "0.82em",
+      color: "#94a3b8",
+      padding: "6px 10px",
+      background: "rgba(255,255,255,0.03)",
+      borderRadius: 5,
+      marginBottom: 12
+    }
+  }, "2RCOOH + Na\u2082CO\u2083 \u2192 2RCOONa + H\u2082O + CO\u2082\u2191"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      overflowX: "auto",
+      marginBottom: 14
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: c,
+      fontWeight: 700,
+      fontSize: "0.8em",
+      marginBottom: 7
+    }
+  }, "\uD83D\uDCCA SUMMARY TABLE"), /*#__PURE__*/React.createElement("table", {
+    style: {
+      width: "100%",
+      borderCollapse: "collapse",
+      fontSize: "0.79em",
+      color: "#cbd5e1"
+    }
+  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", {
+    style: {
+      borderBottom: "1px solid rgba(255,255,255,0.15)"
+    }
+  }, ["Compound", "Bromine water", "Tollens'", "Fehling's", "Cr₂O₇²⁻/H⁺", "Na₂CO₃"].map(h => /*#__PURE__*/React.createElement("th", {
+    key: h,
+    style: {
+      padding: "6px 8px",
+      textAlign: "left",
+      color: c
+    }
+  }, h)))), /*#__PURE__*/React.createElement("tbody", null, [["Alkene", "Decolourises", "NR", "NR", "NR", "NR"], ["Aldehyde", "NR*", "Silver mirror", "Red ppt", "NR†", "NR"], ["Ketone", "NR", "NR", "NR", "NR (tert)", "NR"], ["1°/2° Alcohol", "NR", "NR", "NR", "Orange→Green", "NR"], ["3° Alcohol", "NR", "NR", "NR", "No change", "NR"], ["Carboxylic acid", "NR", "NR", "NR", "NR", "CO₂ fizz"]].map((r, i) => /*#__PURE__*/React.createElement("tr", {
+    key: i,
+    style: {
+      borderBottom: "1px solid rgba(255,255,255,0.06)"
+    }
+  }, r.map((cell, j) => /*#__PURE__*/React.createElement("td", {
+    key: j,
+    style: {
+      padding: "5px 8px"
+    }
+  }, cell)))))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#64748b",
+      fontSize: "0.75em",
+      marginTop: 5
+    }
+  }, "NR = no reaction. *Alkynes also decolourise Br\u2082. \u2020Aldehydes can be oxidised by conc Cr\u2082O\u2087\xB2\u207B/H\u2082SO\u2084 but not reliably used for identification.")), /*#__PURE__*/React.createElement(ExamQ, {
+    c: c,
+    items: [{
+      q: "Why must Tollens' reagent be used fresh and never stored?",
+      a: "On standing, Tollens' reagent decomposes to form silver nitride (Ag₃N) and silver fulminate (AgCNO), which are explosive shock-sensitive compounds. After use, the solution should be diluted and disposed of immediately."
+    }, {
+      q: "How can you distinguish between a primary and tertiary alcohol using chemical tests?",
+      a: "Add acidified K₂Cr₂O₇ and warm. Primary alcohol: orange solution turns green (oxidised to aldehyde/acid). Tertiary alcohol: orange solution remains orange (no oxidation — no H on C adjacent to OH with a C–H bond for removal)."
+    }, {
+      q: "How can you distinguish between an aldehyde and a ketone?",
+      a: "Use Tollens' reagent (silver mirror test) or Fehling's solution. Aldehydes give a positive result (silver mirror / brick-red precipitate). Ketones give no reaction with either reagent. Both reduce the Cu²⁺ / Ag⁺ oxidising agents, but only aldehydes have the necessary H on the carbonyl carbon."
+    }, {
+      q: "Why does bromine water NOT decolourise with benzene (but does with cyclohexene)?",
+      a: "Benzene has a delocalised π ring system that is unusually stable (aromatic). Electrophilic addition across the ring would destroy this aromatic stability. Instead benzene undergoes electrophilic substitution, which requires a halogen carrier catalyst (AlCl₃ or FeBr₃) — not just bromine water alone. Cyclohexene has a localised C=C that readily undergoes addition."
+    }]
+  })),
+  p7: c => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(InfoBox, {
+    c: c,
+    bg: `rgba(${hexRgb(c)},0.06)`
+  }, /*#__PURE__*/React.createElement("b", null, "Official AQA description:"), " Measuring the rate of reaction by (a) an initial rate method and (b) a continuous monitoring method. ", /*#__PURE__*/React.createElement("b", null, "AT covered: a, k, l")), /*#__PURE__*/React.createElement(SH, {
+    t: "Part A \u2014 Initial Rate Method (Iodine Clock)",
+    c: c
+  }), /*#__PURE__*/React.createElement(Equip, {
+    c: c,
+    items: ["Burettes or measuring cylinders (×3)", "Conical flasks", "Stopwatch", "White tile", "H₂O₂, KI, H₂SO₄, Na₂S₂O₃", "Starch solution"]
+  }), /*#__PURE__*/React.createElement(Steps, {
+    c: c,
+    items: ["The iodine clock reaction: H₂O₂ + 2I⁻ + 2H⁺ → I₂ + 2H₂O. I₂ normally turns starch solution blue-black immediately.", "Add a small, fixed amount of Na₂S₂O₃ to the solution first. This reacts instantly with any I₂ produced: I₂ + 2S₂O₃²⁻ → 2I⁻ + S₄O₆²⁻.", "The solution stays colourless until ALL the Na₂S₂O₃ is consumed — then I₂ accumulates and the starch turns blue-black suddenly. The time to colour change is measured.", "Rate of initial reaction ∝ 1/t (shorter time = faster initial rate).", "Vary one concentration at a time (keeping all others constant) to determine the order with respect to each reactant.", "Plot 1/t vs [reactant] to show the order: straight line through origin = first order; curve = other orders."]
+  }), /*#__PURE__*/React.createElement(CalcBox, {
+    c: c,
+    title: "Finding Rate Constant (Initial Rates)",
+    steps: ["Determine order from graph shape: 1/t ∝ [A]  → first order; 1/t ∝ [A]² → second order", "Rate equation: rate = k[A]^m[B]^n...", "Substitute values at known concentrations to calculate k", "Units of k depend on overall order: 0th = mol dm⁻³ s⁻¹; 1st = s⁻¹; 2nd = mol⁻¹ dm³ s⁻¹"]
+  }), /*#__PURE__*/React.createElement(SH, {
+    t: "Part B \u2014 Continuous Monitoring Method (Gas Syringe)",
+    c: c
+  }), /*#__PURE__*/React.createElement(Equip, {
+    c: c,
+    items: ["Conical flask with bung + delivery tube", "Gas syringe (100 cm³)", "Top-pan balance (if measuring mass loss)", "Stopwatch", "Marble chips (CaCO₃) + HCl", "Retort stand"]
+  }), /*#__PURE__*/React.createElement(Steps, {
+    c: c,
+    items: ["Typical reaction: CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g)", "Place marble chips in conical flask. Add HCl and quickly seal with bung connected to gas syringe. Start stopwatch.", "Record volume of CO₂ collected in the gas syringe every 30 seconds until no further gas is produced.", "Alternatively: place conical flask on a balance and record mass every 30 s — mass decreases as CO₂ escapes.", "Plot volume (or mass loss) vs time. The gradient at any point = the rate at that time.", "The initial rate = gradient of tangent at t = 0. Rate decreases over time as reactants are consumed."]
+  }), /*#__PURE__*/React.createElement(Obs, {
+    items: ["Initial gradient is steepest — rate is fastest at the start (highest concentration of reactants)", "Curve flattens to horizontal as one reactant is used up (rate → 0)", "Total volume/mass change is the same for the same amount of reactant regardless of conditions", "Increasing concentration, temperature, or surface area (smaller chips) increases initial gradient"]
+  }), /*#__PURE__*/React.createElement(Errors, {
+    items: ["Gas syringe sticking — tap gently; a sticky syringe misses early volumes, so initial rate appears lower.", "CO₂ dissolving in water — means less CO₂ is collected than produced; most significant at high pressure/low temperature.", "Not starting stopwatch at same time as adding HCl — delays give a lower apparent initial rate.", "Gas escaping before bung is fitted — loses some initial CO₂, making total volume lower.", "Dust in gas syringe — use a clean, well-maintained syringe. Check plunger moves freely before experiment."]
+  }), /*#__PURE__*/React.createElement(ExamQ, {
+    c: c,
+    items: [{
+      q: "What does the gradient of a volume-time graph represent?",
+      a: "The rate of reaction at that specific time. The steeper the gradient, the faster the reaction. The initial gradient (tangent at t=0) gives the initial rate."
+    }, {
+      q: "Why does the rate decrease over time in the gas syringe experiment?",
+      a: "As the reaction proceeds, the concentration of reactants (HCl and CaCO₃) decreases. Fewer reactant particles per unit volume means fewer successful collisions per unit time, so the rate decreases."
+    }, {
+      q: "Why is the iodine clock described as an initial rate method?",
+      a: "The reaction time measured (before the blue-black colour appears) corresponds to the time taken to consume a fixed, small amount of Na₂S₂O₃. During this period, the concentrations barely change — so the rate measured is approximately the initial rate, not an average rate over the whole reaction."
+    }, {
+      q: "Sketch the graph you would expect if the concentration of HCl is doubled (gas syringe method).",
+      a: "The initial gradient would be steeper (faster rate). The final volume of gas would remain the same (same amount of CaCO₃ used — same moles of CO₂ produced). The curve reaches the plateau more quickly."
+    }, {
+      q: "Give two reasons why gas syringe is better than upward displacement of water for collecting CO₂.",
+      a: "(1) CO₂ is slightly soluble in water — upward displacement underestimates volume. (2) Gas syringe gives more precise volume readings with less error in reading the meniscus."
+    }]
+  })),
+  p8: c => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(InfoBox, {
+    c: c,
+    bg: `rgba(${hexRgb(c)},0.06)`
+  }, /*#__PURE__*/React.createElement("b", null, "Official AQA description:"), " Measuring the EMF of an electrochemical cell. ", /*#__PURE__*/React.createElement("b", null, "AT covered: j, k")), /*#__PURE__*/React.createElement(Equip, {
+    c: c,
+    items: ["High-resistance voltmeter (or data logger)", "Metal electrodes (Zn, Cu, Fe, etc.)", "1.0 mol dm⁻³ solutions of metal salt (ZnSO₄, CuSO₄, FeSO₄, etc.)", "Salt bridge (filter paper soaked in KNO₃ or KCl, or U-tube)", "Beakers (×2)", "Connecting wires + crocodile clips", "Sandpaper (to clean metal surfaces)"]
+  }), /*#__PURE__*/React.createElement(Safety, {
+    items: ["CuSO₄ — harmful", "Metal salts — wash hands", "Avoid skin contact with salt bridge electrolyte"]
+  }), /*#__PURE__*/React.createElement(SH, {
+    t: "Method",
+    c: c
+  }), /*#__PURE__*/React.createElement(Steps, {
+    c: c,
+    items: ["Polish the metal electrodes with sandpaper to remove oxide layers. This ensures good electrical contact and reproducible readings.", "Set up two half-cells: e.g. a Zn rod in 1.0 mol dm⁻³ ZnSO₄(aq) in one beaker, and a Cu rod in 1.0 mol dm⁻³ CuSO₄(aq) in another.", "Connect the two beakers with a salt bridge (strip of filter paper soaked in saturated KNO₃(aq), or a U-tube filled with gel KNO₃). The salt bridge completes the circuit but prevents mixing of solutions.", "Connect the two metal electrodes to a high-resistance voltmeter using connecting wires. Connect the more negative metal to the negative terminal.", "Record the EMF (voltage). The measured value should be close to the calculated E°cell if conditions are standard (1 mol dm⁻³, 298 K, 100 kPa).", "Repeat with different metal/ion combinations to measure several cell EMFs."]
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "rgba(255,255,255,0.03)",
+      borderRadius: 7,
+      padding: "10px 14px",
+      marginBottom: 12,
+      fontSize: "0.82em",
+      color: "#cbd5e1",
+      lineHeight: 1.7
+    }
+  }, /*#__PURE__*/React.createElement("b", {
+    style: {
+      color: c
+    }
+  }, "Key theory:"), /*#__PURE__*/React.createElement("br", null), "E\xB0cell = E\xB0cathode \u2212 E\xB0anode = E\xB0(more positive) \u2212 E\xB0(more negative)", /*#__PURE__*/React.createElement("br", null), "The electrode with the more negative standard electrode potential is the anode (oxidation).", /*#__PURE__*/React.createElement("br", null), "The electrode with the more positive standard electrode potential is the cathode (reduction)."), /*#__PURE__*/React.createElement(CalcBox, {
+    c: c,
+    title: "Calculation",
+    steps: ["E°cell = E°cathode(reduction) − E°anode(reduction)", "e.g. Zn²⁺/Zn = −0.76 V;  Cu²⁺/Cu = +0.34 V", "E°cell = +0.34 − (−0.76) = +1.10 V", "Spontaneous if E°cell > 0 (more positive E°cell = more spontaneous reaction)"]
+  }), /*#__PURE__*/React.createElement(Obs, {
+    items: ["Voltmeter reads a positive value if connections match polarity correctly", "Zinc half-cell is negative electrode (anode, oxidation); copper is positive (cathode, reduction)", "Measured EMF will be slightly lower than theoretical E°cell if conditions are not exactly standard (concentration not exactly 1 mol dm⁻³, temperature ≠ 25°C)"]
+  }), /*#__PURE__*/React.createElement(Errors, {
+    items: ["Oxide layers on metal surfaces — must sandpaper electrodes first; metal oxides act as insulators and reduce measured EMF.", "Low-resistance voltmeter draws current — must use high-resistance voltmeter (ideally >10 MΩ) so negligible current flows and EMF is measured at equilibrium.", "Concentrations not exactly 1.0 mol dm⁻³ — EMF depends on concentration (Nernst equation at A-level). Results only approximate standard electrode potentials.", "Salt bridge drying out — incomplete circuit, voltmeter reads zero or fluctuates; re-wet salt bridge.", "Salt bridge ions reacting with the solution — use KNO₃ or KCl; avoid ions that form precipitates with the half-cell solutions."]
+  }), /*#__PURE__*/React.createElement(ExamQ, {
+    c: c,
+    items: [{
+      q: "What is the purpose of the salt bridge?",
+      a: "The salt bridge allows ions to flow between the two half-cells to maintain electrical neutrality (charge balance) without mixing the solutions. Without it, charge builds up in each half-cell and the reaction stops. It completes the circuit for ion flow while the external wire carries electron flow."
+    }, {
+      q: "Why must a high-resistance voltmeter be used?",
+      a: "A low-resistance voltmeter allows current to flow, causing the reaction to proceed and the concentrations to change. This shifts the electrode potentials (Nernst equation) and gives a reading lower than the true EMF. A high-resistance voltmeter draws negligible current, measuring the equilibrium potential difference."
+    }, {
+      q: "Why are the conditions described as 'standard' and why do measured values differ?",
+      a: "Standard conditions are: 298 K, 1.00 mol dm⁻³ for all ionic species, 100 kPa. In practice, concentrations may not be exactly 1 mol dm⁻³, temperature may vary, and oxide layers or impure metals affect the electrode potential."
+    }, {
+      q: "How would you expect the cell EMF to change if the Cu²⁺ concentration were decreased from 1.0 to 0.01 mol dm⁻³?",
+      a: "Decreasing [Cu²⁺] shifts the equilibrium Cu²⁺ + 2e⁻ ⇌ Cu to the left (Le Chatelier). This makes the Cu²⁺/Cu half-cell less positive, so the overall cell EMF decreases (Nernst equation: E = E° − (RT/nF)ln Q)."
+    }]
+  })),
+  p9: c => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(InfoBox, {
+    c: c,
+    bg: `rgba(${hexRgb(c)},0.06)`
+  }, /*#__PURE__*/React.createElement("b", null, "Official AQA description:"), " Investigate how pH changes when a weak acid reacts with a strong base and when a strong acid reacts with a weak base. ", /*#__PURE__*/React.createElement("b", null, "AT covered: a, c, d, k")), /*#__PURE__*/React.createElement(Equip, {
+    c: c,
+    items: ["pH meter + probe (calibrated)", "Burette (50 cm³)", "Magnetic stirrer + bar", "Pipette (25 cm³)", "Beaker (150 cm³)", "Retort stand", "Strong acid: HCl", "Strong base: NaOH", "Weak acid: ethanoic acid (CH₃COOH)", "Weak base: ammonia (NH₃)"]
+  }), /*#__PURE__*/React.createElement(Safety, {
+    items: ["NaOH — corrosive", "Conc acids/bases — corrosive, goggles", "Ammonia — toxic fumes", "Ethanoic acid — irritant"]
+  }), /*#__PURE__*/React.createElement(SH, {
+    t: "Method",
+    c: c
+  }), /*#__PURE__*/React.createElement(Steps, {
+    c: c,
+    items: ["Calibrate the pH meter using buffer solutions of known pH (e.g. pH 4 and pH 7). Rinse probe with distilled water between each calibration.", "Pipette 25.00 cm³ of acid (e.g. 0.1 mol dm⁻³) into a beaker. Immerse the pH probe — ensure it is fully submerged and not touching the sides.", "Fill the burette with the base (e.g. 0.1 mol dm⁻³ NaOH). Record the initial pH.", "Add base in 1.0 cm³ increments, recording pH after each addition. Near the expected equivalence point (when volumes are roughly equal for equimolar concentrations), add in 0.10 cm³ drops to capture the steep gradient accurately.", "Continue until 40–50 cm³ of base has been added. Plot pH vs volume of base added.", "Repeat with different acid/base combinations (strong/strong, strong/weak, weak/strong, weak/weak)."]
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      overflowX: "auto",
+      marginBottom: 14
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: c,
+      fontWeight: 700,
+      fontSize: "0.8em",
+      marginBottom: 7
+    }
+  }, "\uD83D\uDCC8 EXPECTED CURVE SHAPES"), /*#__PURE__*/React.createElement("table", {
+    style: {
+      width: "100%",
+      borderCollapse: "collapse",
+      fontSize: "0.79em",
+      color: "#cbd5e1"
+    }
+  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", {
+    style: {
+      borderBottom: "1px solid rgba(255,255,255,0.15)"
+    }
+  }, ["Combination", "Start pH", "Equiv. point pH", "Steep section", "Best indicator"].map(h => /*#__PURE__*/React.createElement("th", {
+    key: h,
+    style: {
+      padding: "6px 8px",
+      textAlign: "left",
+      color: c
+    }
+  }, h)))), /*#__PURE__*/React.createElement("tbody", null, [["Strong acid + Strong base", "~1", "7", "Very steep, sharp jump ~pH 3–11", "Phenolphthalein or methyl orange"], ["Strong acid + Weak base", "~1", "<7 (~5.5)", "Steep, then gradual", "Methyl orange"], ["Weak acid + Strong base", "~3", "~9", "Steep, then gradual (has buffer region)", "Phenolphthalein"], ["Weak acid + Weak base", "~3", "~7", "Very gradual — no sharp jump", "No suitable indicator"]].map((r, i) => /*#__PURE__*/React.createElement("tr", {
+    key: i,
+    style: {
+      borderBottom: "1px solid rgba(255,255,255,0.06)"
+    }
+  }, r.map((cell, j) => /*#__PURE__*/React.createElement("td", {
+    key: j,
+    style: {
+      padding: "5px 8px"
+    }
+  }, cell))))))), /*#__PURE__*/React.createElement(Obs, {
+    items: ["Strong/strong: sharpest jump at equivalence point — pH changes by ~8 units with one drop near endpoint", "Weak acid/strong base: buffer region visible at half-equivalence (pH ≈ pKa at this point — can calculate Ka from graph)", "Weak base/strong acid: after equivalence point, pH rises more gradually (weaker base than strong)", "The inflection point of the steep section = the equivalence point"]
+  }), /*#__PURE__*/React.createElement(CalcBox, {
+    c: c,
+    title: "Key Calculations from Graph",
+    steps: ["Equivalence point volume = where pH changes most steeply (midpoint of the jump)", "At half-equivalence: [weak acid] = [conjugate base], so pH = pKa", "Therefore Ka = 10^(−pKa)  from reading the half-equivalence pH", "Buffer capacity = largest in the region ± 1 pH unit either side of pKa"]
+  }), /*#__PURE__*/React.createElement(Errors, {
+    items: ["pH probe not calibrated — use two buffer solutions (pH 4 and 7) before each experiment; calibration drift gives systematic error throughout.", "Air bubble on pH probe tip — remove by tapping gently; bubbles prevent contact with solution, giving wrong readings.", "Not adding small enough increments near the equivalence point — misses the sharp jump, making it hard to locate the exact equivalence point.", "Probe touching the sides or base of the beaker — short-circuits the measurement; ensure probe is submerged but central.", "pH drifts during weak acid/base measurements — weak acid equilibria take longer to re-establish; allow time for stable reading."]
+  }), /*#__PURE__*/React.createElement(ExamQ, {
+    c: c,
+    items: [{
+      q: "How can you determine the Ka of a weak acid from a pH titration curve?",
+      a: "Read the pH at exactly half the equivalence volume (half-equivalence point). At this point, [HA] = [A⁻], so Ka = [H⁺]. Therefore Ka = 10^(−pH at half equivalence). The pKa = pH at this point."
+    }, {
+      q: "Why is there no suitable indicator for a weak acid / weak base titration?",
+      a: "There is no sharp, steep section on the pH curve — the pH changes gradually through the equivalence point. Indicators only work if there is a sudden, large pH change that falls within the indicator's range. A gradual change means any indicator would change over a large volume of titrant, making the endpoint impossible to identify precisely."
+    }, {
+      q: "Explain why the buffer region exists in a weak acid/strong base titration curve.",
+      a: "As NaOH is added to ethanoic acid, some of the acid is neutralised to form sodium ethanoate (the conjugate base). When both ethanoic acid and ethanoate are both present in significant amounts, the solution resists pH change — this is a buffer. The buffer region is the relatively flat section before the equivalence point."
+    }, {
+      q: "Why must the pH meter be calibrated with two buffers rather than one?",
+      a: "One buffer calibrates the offset (zero point) but not the slope of the pH response. A second buffer at a different pH calibrates the slope (sensitivity per unit pH). Without slope calibration, readings across the pH scale would be systematically inaccurate."
+    }]
+  })),
+  p10: c => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(InfoBox, {
+    c: c,
+    bg: `rgba(${hexRgb(c)},0.06)`
+  }, /*#__PURE__*/React.createElement("b", null, "Official AQA description:"), " Preparation of a pure organic solid (and test of its purity) and a pure organic liquid. ", /*#__PURE__*/React.createElement("b", null, "AT covered: a, b, d, g, h, k")), /*#__PURE__*/React.createElement(SH, {
+    t: "Part A \u2014 Pure Organic Solid: Aspirin Synthesis + Purification",
+    c: c
+  }), /*#__PURE__*/React.createElement(Equip, {
+    c: c,
+    items: ["100 cm³ conical flask", "Reflux/heating setup", "Buchner funnel + flask", "Vacuum pump (or water pump)", "Melting point apparatus", "Filter paper", "Recrystallisation equipment", "Weighing balance", "Thermometer"]
+  }), /*#__PURE__*/React.createElement(Safety, {
+    items: ["Acetic anhydride — corrosive, lachrymator, fume cupboard", "Phosphoric acid catalyst — corrosive", "Aspirin product — dispose properly"]
+  }), /*#__PURE__*/React.createElement(Steps, {
+    c: c,
+    items: ["Weigh 2.0 g of 2-hydroxybenzoic acid (salicylic acid) into a conical flask.", "Add 3 cm³ of acetic anhydride (ethanoic anhydride), then 5 drops of 85% phosphoric acid (catalyst). Mix carefully.", "Heat in a water bath at 60°C for 15 minutes to complete the esterification reaction.", "Remove from heat and carefully add 20 cm³ of cold distilled water (destroys excess acetic anhydride — exothermic). Cool in ice bath.", "Filter under reduced pressure (Buchner funnel) — collect the crude aspirin solid on the filter paper.", "Recrystallise: dissolve the crude solid in the minimum volume of hot ethanol, then add warm water to the cloud point. Cool slowly in an ice bath — pure crystals form. Filter again.", "Dry the crystals between filter papers (or in a low oven). Weigh the purified product.", "Test purity with melting point apparatus (see below)."]
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "rgba(255,255,255,0.03)",
+      borderRadius: 7,
+      padding: "10px 14px",
+      marginBottom: 12,
+      fontSize: "0.82em",
+      color: "#cbd5e1",
+      lineHeight: 1.7
+    }
+  }, /*#__PURE__*/React.createElement("b", {
+    style: {
+      color: c
+    }
+  }, "Recrystallisation principle:"), /*#__PURE__*/React.createElement("br", null), "Most solids are more soluble in hot solvent than cold. Dissolving in hot solvent then cooling slowly allows the pure compound to crystallise out first (impurities remain in solution at lower concentration). The narrower the temperature range between hot and cold, the more selective the purification."), /*#__PURE__*/React.createElement(SH, {
+    t: "Testing Purity \u2014 Melting Point",
+    c: c
+  }), /*#__PURE__*/React.createElement(Steps, {
+    c: c,
+    items: ["Load a small amount of the dry solid into a melting point capillary tube. Tap to compact it.", "Place in the melting point apparatus. Heat slowly (~2°C/min near the expected melting point).", "Record the temperature range over which melting occurs (from when the solid starts to liquefy to when it is fully liquid).", "Pure compound: sharp melting point over a very narrow range (≤1–2°C), at the literature value (aspirin = 135°C).", "Impure compound: depressed (lower than literature) and broad melting point range."]
+  }), /*#__PURE__*/React.createElement(SH, {
+    t: "Part B \u2014 Pure Organic Liquid: Synthesis and Purification",
+    c: c
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "rgba(255,255,255,0.03)",
+      borderRadius: 7,
+      padding: "10px 14px",
+      marginBottom: 12,
+      fontSize: "0.82em",
+      color: "#cbd5e1",
+      lineHeight: 1.7
+    }
+  }, /*#__PURE__*/React.createElement("b", {
+    style: {
+      color: c
+    }
+  }, "Typical example \u2014 Ester synthesis (e.g. ethyl ethanoate):"), /*#__PURE__*/React.createElement("br", null), "Ethanol + ethanoic acid \u21CC ethyl ethanoate + water (with conc H\u2082SO\u2084 catalyst, heat under reflux)", /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("b", null, "Purification sequence:"), " separating funnel \u2192 washing \u2192 drying agent \u2192 distillation"), /*#__PURE__*/React.createElement(Equip, {
+    c: c,
+    items: ["Round-bottomed flask + Liebig condenser", "Separating funnel", "Drying agent (MgSO₄ anhydrous or CaCl₂)", "Distillation apparatus", "Anti-bumping granules", "Beakers"]
+  }), /*#__PURE__*/React.createElement(Steps, {
+    c: c,
+    items: ["Reaction under reflux: heat the reaction mixture with a vertical condenser (vapours return to flask). Ensures complete reaction without loss of volatile reagents.", "Transfer the crude liquid to a separating funnel. Add Na₂CO₃ solution (aqueous sodium carbonate) to remove acidic impurities (unreacted ethanoic acid). Gently invert/release pressure. Drain off the lower aqueous layer (contains acid). Wash the organic layer twice more with Na₂CO₃, then once with water.", "Drain the organic layer into a clean flask. Add anhydrous MgSO₄ (or CaCl₂). Swirl and leave 5 minutes — the solid drying agent absorbs residual water from the organic product.", "Filter off the drying agent into a dry round-bottomed flask.", "Distil the product: collect the fraction at the correct boiling point (ethyl ethanoate bp = 77°C)."]
+  }), /*#__PURE__*/React.createElement(Obs, {
+    items: ["Recrystallised solid is purer — melting point matches literature value and range is narrower", "Separating funnel shows distinct upper (organic) and lower (aqueous) layers", "Anhydrous drying agent clumps together when water is fully absorbed (or changes colour if indicator-type)"]
+  }), /*#__PURE__*/React.createElement(Errors, {
+    items: ["Recrystallisation using too much hot solvent — product stays in solution even when cooled; yield too low.", "Cooling too quickly — small crystals with more trapped impurities form; cool slowly for large, pure crystals.", "Not testing with melting point apparatus after recrystallisation — cannot confirm purity without it.", "Heating rate too fast in melting point apparatus — misses the exact onset; heat at ≤2°C/min near the expected mp.", "Incorrect layer identification in separating funnel — the more dense layer is lower (usually aqueous); identify by adding a drop of water to test which layer it joins.", "Emulsion forms in separating funnel — add NaCl (saturated brine) to break it; improves phase separation."]
+  }), /*#__PURE__*/React.createElement(ExamQ, {
+    c: c,
+    items: [{
+      q: "How does the melting point indicate the purity of a solid?",
+      a: "A pure compound has a sharp melting point at (or very close to) its literature value — it melts over a range of ≤2°C. Impurities disrupt the crystal lattice, requiring less energy to melt — so an impure sample has a broader melting range and a depressed (lower) melting point compared to the pure compound."
+    }, {
+      q: "Why is anhydrous MgSO₄ used rather than a liquid drying agent?",
+      a: "Anhydrous MgSO₄ absorbs water from the organic layer without reacting with the organic product. It is easily removed by filtration. A liquid drying agent (e.g. concentrated H₂SO₄) could react with or dissolve the product."
+    }, {
+      q: "Why is Na₂CO₃ used to wash the crude ester?",
+      a: "To remove acidic impurities — unreacted carboxylic acid reacts with Na₂CO₃ to form the sodium salt (water-soluble, goes to aqueous layer): 2RCOOH + Na₂CO₃ → 2RCOONa + H₂O + CO₂. The ester is insoluble in the aqueous layer and remains in the organic layer."
+    }, {
+      q: "What is the purpose of reflux during synthesis?",
+      a: "Reflux allows the mixture to be heated at its boiling point for a prolonged time without loss of volatile reagents. The condenser is vertical — vapours cool, condense, and drip back into the flask. This increases reaction yield without evaporating the solvent or reagents."
+    }]
+  })),
+  p11: c => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(InfoBox, {
+    c: c,
+    bg: `rgba(${hexRgb(c)},0.06)`
+  }, /*#__PURE__*/React.createElement("b", null, "Official AQA description:"), " Carry out simple test-tube reactions to identify transition metal ions in aqueous solution. ", /*#__PURE__*/React.createElement("b", null, "AT covered: b, d, k")), /*#__PURE__*/React.createElement(Equip, {
+    c: c,
+    items: ["Test tubes + rack", "Dropping pipettes", "NaOH solution (2 mol dm⁻³)", "NH₃ solution (dilute + concentrated)", "Transition metal salt solutions (Cu²⁺, Fe²⁺, Fe³⁺, Cr³⁺, Co²⁺, Mn²⁺)", "Water bath", "Bunsen burner"]
+  }), /*#__PURE__*/React.createElement(Safety, {
+    items: ["Cr³⁺ — carcinogen, wear gloves", "Mn²⁺ salts — irritant", "Conc NH₃ — toxic, fume cupboard", "Cu²⁺ — harmful if ingested"]
+  }), /*#__PURE__*/React.createElement(SH, {
+    t: "Reactions with NaOH (forming hydroxide precipitates)",
+    c: c
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      overflowX: "auto",
+      marginBottom: 14
+    }
+  }, /*#__PURE__*/React.createElement("table", {
+    style: {
+      width: "100%",
+      borderCollapse: "collapse",
+      fontSize: "0.79em",
+      color: "#cbd5e1"
+    }
+  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", {
+    style: {
+      borderBottom: "1px solid rgba(255,255,255,0.15)"
+    }
+  }, ["Ion", "Colour in solution", "Precipitate with NaOH", "Colour of ppt", "Behaviour in excess NaOH"].map(h => /*#__PURE__*/React.createElement("th", {
+    key: h,
+    style: {
+      padding: "6px 8px",
+      textAlign: "left",
+      color: c
+    }
+  }, h)))), /*#__PURE__*/React.createElement("tbody", null, [["Cu²⁺", "Blue", "Cu(OH)₂", "Pale blue", "Insoluble (no change)"], ["Fe²⁺", "Pale green", "Fe(OH)₂", "Green (dirty)", "Insoluble; slowly turns brown in air (oxidised to Fe(OH)₃)"], ["Fe³⁺", "Yellow-brown", "Fe(OH)₃", "Rust/orange-brown", "Insoluble"], ["Cr³⁺", "Green", "Cr(OH)₃", "Green/grey-green", "DISSOLVES in excess NaOH → dark green [Cr(OH)₄]⁻ (amphoteric)"], ["Co²⁺", "Pink", "Co(OH)₂", "Blue/blue-green precipitate", "Insoluble"], ["Mn²⁺", "Very pale pink", "Mn(OH)₂", "Pale buff/white", "Rapidly turns dark brown/black in air (oxidised to MnO₂)"]].map((r, i) => /*#__PURE__*/React.createElement("tr", {
+    key: i,
+    style: {
+      borderBottom: "1px solid rgba(255,255,255,0.06)"
+    }
+  }, r.map((cell, j) => /*#__PURE__*/React.createElement("td", {
+    key: j,
+    style: {
+      padding: "5px 8px"
+    }
+  }, cell))))))), /*#__PURE__*/React.createElement(SH, {
+    t: "Reactions with Excess Ammonia (NH\u2083)",
+    c: c
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      overflowX: "auto",
+      marginBottom: 14
+    }
+  }, /*#__PURE__*/React.createElement("table", {
+    style: {
+      width: "100%",
+      borderCollapse: "collapse",
+      fontSize: "0.79em",
+      color: "#cbd5e1"
+    }
+  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", {
+    style: {
+      borderBottom: "1px solid rgba(255,255,255,0.15)"
+    }
+  }, ["Ion", "Initial ppt (dilute NH₃)", "In EXCESS NH₃", "Colour of complex"].map(h => /*#__PURE__*/React.createElement("th", {
+    key: h,
+    style: {
+      padding: "6px 8px",
+      textAlign: "left",
+      color: c
+    }
+  }, h)))), /*#__PURE__*/React.createElement("tbody", null, [["Cu²⁺", "Pale blue Cu(OH)₂", "DISSOLVES → deep blue [Cu(NH₃)₄(H₂O)₂]²⁺", "Deep/royal blue — characteristic"], ["Fe²⁺", "Green Fe(OH)₂", "Does NOT dissolve in excess NH₃", "Green precipitate remains"], ["Fe³⁺", "Brown Fe(OH)₃", "Does NOT dissolve in excess NH₃", "Brown precipitate remains"], ["Cr³⁺", "Green Cr(OH)₃", "DISSOLVES → violet/purple [Cr(NH₃)₆]³⁺", "Purple"], ["Co²⁺", "Blue/green Co(OH)₂", "DISSOLVES → yellow/brown [Co(NH₃)₆]²⁺", "Yellow-brown (slow)"]].map((r, i) => /*#__PURE__*/React.createElement("tr", {
+    key: i,
+    style: {
+      borderBottom: "1px solid rgba(255,255,255,0.06)"
+    }
+  }, r.map((cell, j) => /*#__PURE__*/React.createElement("td", {
+    key: j,
+    style: {
+      padding: "5px 8px"
+    }
+  }, cell))))))), /*#__PURE__*/React.createElement(SH, {
+    t: "Additional Tests",
+    c: c
+  }), /*#__PURE__*/React.createElement(Steps, {
+    c: c,
+    items: ["Fe²⁺ vs Fe³⁺ — add potassium thiocyanate (KSCN): Fe³⁺ gives blood-red [Fe(SCN)]²⁺ complex. Fe²⁺ gives no colour with KSCN. Or add NaOH: green ppt = Fe²⁺, brown ppt = Fe³⁺.", "Cr³⁺ confirmation — add excess NaOH (Cr(OH)₃ dissolves amphoterically → dark green solution). Then add H₂O₂: dark green → yellow (CrO₄²⁻) as Cr³⁺ is oxidised to Cr⁶⁺.", "Co²⁺ — distinctive blue/green ppt with NaOH; turns pink/mauve when exposed to air over time.", "Mn²⁺ — pale buff ppt with NaOH rapidly turns dark brown in air (MnO(OH) or MnO₂); very characteristic."]
+  }), /*#__PURE__*/React.createElement(Obs, {
+    items: ["Copper: the deep blue tetraamine complex [Cu(NH₃)₄(H₂O)₂]²⁺ is the most distinctive test in this practical", "Iron: Fe(OH)₂ (green) turning rusty-brown confirms Fe²⁺ oxidising to Fe³⁺ in air", "Chromium: the only ion whose hydroxide dissolves in both excess NaOH AND excess NH₃ (amphoteric)"]
+  }), /*#__PURE__*/React.createElement(ExamQ, {
+    c: c,
+    items: [{
+      q: "Why does Cr(OH)₃ dissolve in excess NaOH but Fe(OH)₃ does not?",
+      a: "Cr(OH)₃ is amphoteric — it can act as both an acid and a base. It reacts with excess OH⁻ to form the chromate(III) complex [Cr(OH)₄]⁻ (tetrahydroxochromate). Fe(OH)₃ is not amphoteric and does not react with excess NaOH."
+    }, {
+      q: "Explain why the colour of a transition metal complex can be explained using d-orbital splitting.",
+      a: "In a complex, ligands cause the 5 degenerate d-orbitals to split into two energy levels. An electron is promoted from the lower to the higher energy d-orbital by absorbing light of a specific frequency (corresponding to the energy gap). The complementary colour is transmitted/reflected — this is the colour we see. Different ligands cause different degrees of splitting → different colours."
+    }, {
+      q: "What would you observe if you added KSCN to a solution of Fe³⁺?",
+      a: "An intense blood-red / deep red colouration forms immediately due to formation of the thiocyanate iron(III) complex [Fe(SCN)]²⁺. This is a very sensitive test — even trace amounts of Fe³⁺ give a visible red colour."
+    }, {
+      q: "Why does the pale green Fe(OH)₂ precipitate turn brown on standing?",
+      a: "Fe(OH)₂ is gradually oxidised by dissolved oxygen in air to form the more stable Fe(OH)₃ (brown/rust-coloured). Fe²⁺ (−) → Fe³⁺ (+): 4Fe(OH)₂ + O₂ + 2H₂O → 4Fe(OH)₃."
+    }]
+  })),
+  p12: c => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(InfoBox, {
+    c: c,
+    bg: `rgba(${hexRgb(c)},0.06)`
+  }, /*#__PURE__*/React.createElement("b", null, "Official AQA description:"), " Separation of species by thin-layer chromatography. ", /*#__PURE__*/React.createElement("b", null, "AT covered: i, k")), /*#__PURE__*/React.createElement(Equip, {
+    c: c,
+    items: ["TLC plates (silica gel on aluminium/glass)", "Developing tank + lid", "Suitable solvent (mobile phase)", "Capillary tube (spotting)", "UV lamp (254 nm)", "Pencil (NOT pen)", "Ruler", "Sample solutions", "Locating agent (optional — e.g. ninhydrin for amino acids)"]
+  }), /*#__PURE__*/React.createElement(Safety, {
+    items: ["Organic solvents — flammable, fume cupboard", "UV lamp — do not look directly at UV source", "Ninhydrin — irritant/toxic, fume cupboard"]
+  }), /*#__PURE__*/React.createElement(SH, {
+    t: "Method",
+    c: c
+  }), /*#__PURE__*/React.createElement(Steps, {
+    c: c,
+    items: ["Using a pencil, draw a light baseline ~1.5 cm from the bottom of the TLC plate. Mark spots for each sample. Pencil is used — ink would dissolve in the solvent and move up the plate.", "Use a capillary tube to spot small volumes of each sample solution onto the baseline. Allow to dry, then re-spot 2–3 times to increase concentration (but keep spots small and compact).", "Pour a small amount of the developing solvent into the tank to a depth of ~0.5–1 cm (solvent level must be BELOW the baseline). Replace the lid to saturate the atmosphere with solvent vapour.", "Place the TLC plate in the tank, leaning against the side. The spots must be above the solvent surface — if submerged, they will dissolve into the solvent and all run to the top.", "Allow the solvent to run up the plate by capillary action until it is ~1 cm from the top. Remove the plate and immediately mark the solvent front in pencil.", "Allow to dry. Visualise spots: UV lamp (254 nm) for UV-active compounds (ring with pencil). Alternatively, spray with locating agent (ninhydrin for amino acids — turns purple).", "Calculate Rf values for each spot."]
+  }), /*#__PURE__*/React.createElement(CalcBox, {
+    c: c,
+    title: "Rf Value Calculation",
+    steps: ["Rf = distance travelled by spot ÷ distance travelled by solvent front", "Measure from the centre of the baseline to the centre of each spot", "Rf is always between 0 and 1 (no units)", "Compare Rf to reference standard spotted alongside — matching Rf identifies compound", "Rf values are constant for a given compound in a given solvent system"]
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "rgba(255,255,255,0.03)",
+      borderRadius: 7,
+      padding: "10px 14px",
+      marginBottom: 12,
+      fontSize: "0.82em",
+      color: "#cbd5e1",
+      lineHeight: 1.7
+    }
+  }, /*#__PURE__*/React.createElement("b", {
+    style: {
+      color: c
+    }
+  }, "Stationary and mobile phase:"), /*#__PURE__*/React.createElement("br", null), "Stationary phase: silica gel (SiO\u2082\xB7H\u2082O) \u2014 polar, adsorbs polar compounds strongly.", /*#__PURE__*/React.createElement("br", null), "Mobile phase: organic solvent \u2014 carries compounds up the plate.", /*#__PURE__*/React.createElement("br", null), "More polar compound: stronger attraction to silica \u2192 moves less \u2192 lower Rf.", /*#__PURE__*/React.createElement("br", null), "Less polar compound: weaker attraction to silica \u2192 moves further \u2192 higher Rf."), /*#__PURE__*/React.createElement(Obs, {
+    items: ["Spots may appear as dark patches under UV (UV-absorbing compounds quench the fluorescence of the silica plate indicator)", "If ninhydrin used: amino acids turn purple/violet after heating", "A pure compound gives one spot; a mixture gives multiple spots", "Samples that run as a single spot with the same Rf as a reference are likely the same compound"]
+  }), /*#__PURE__*/React.createElement(Errors, {
+    items: ["Spots are too large or too close together — keep spots ≤2 mm diameter; well-separated samples give clear, distinct spots.", "Solvent level above the baseline — spots are submerged and dissolve into the solvent; Rf cannot be calculated.", "Pen used instead of pencil — ink is a mixture of dyes that runs up with the solvent, obscuring results.", "Lid not placed on developing tank — solvent evaporates from the plate faster than it rises (evaporative effect); uneven running front, inaccurate Rf.", "Plate removed before solvent reaches near the top — smaller distances → less accurate Rf values (larger % uncertainty)."]
+  }), /*#__PURE__*/React.createElement(ExamQ, {
+    c: c,
+    items: [{
+      q: "Why is the Rf value useful for identifying a compound?",
+      a: "The Rf value is characteristic of a specific compound in a specific solvent system. By running a known reference standard alongside the unknown sample under identical conditions, a matching Rf value suggests the compounds are the same. This is a preliminary identification — mass spectrometry or NMR would confirm it."
+    }, {
+      q: "A sample gives two spots. What does this indicate?",
+      a: "The sample is a mixture of at least two compounds with different polarities (or different interactions with the stationary phase). Each component travels a different distance up the plate because they have different affinities for the stationary and mobile phases."
+    }, {
+      q: "Explain in terms of intermolecular forces why a more polar compound has a lower Rf value.",
+      a: "A more polar compound forms stronger attractive forces (hydrogen bonds or dipole–dipole) with the polar silica gel stationary phase. It is therefore retained on the plate for longer and travels less distance relative to the solvent front, giving a lower Rf value."
+    }, {
+      q: "Why must the TLC plate be removed and the solvent front marked immediately?",
+      a: "Once removed from the tank, the solvent continues to evaporate from the top of the plate. If the solvent front is not immediately marked, the position of the front is lost and Rf values cannot be calculated."
+    }, {
+      q: "Suggest a reason why two different compounds could appear to have the same Rf value.",
+      a: "They have similar polarities and similar intermolecular interactions with the stationary and mobile phases, so they travel the same distance. To distinguish them, a different solvent system should be used (2D TLC), or a different analytical technique such as mass spectrometry should be employed."
+    }]
+  }))
+};
+
+// ─── App ───────────────────────────────────────────────────────────────────
+function App() {
+  const [active, setActive] = useState("p1");
+  const [view, setView] = useState("all");
+  const practical = practicals.find(p => p.id === active);
+  const yearFilter = view === "all" ? practicals : view === "y12" ? practicals.filter(p => p.year === "Y12") : practicals.filter(p => p.year === "Y13");
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      minHeight: "100vh",
+      background: "#0b0f18",
+      color: "#e2e8f0",
+      fontFamily: "Georgia,'Times New Roman',serif"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "linear-gradient(135deg,#0f172a 0%,#0c1a14 100%)",
+      borderBottom: "1px solid rgba(255,255,255,0.08)",
+      padding: "20px 22px 16px"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: "0.7em",
+      color: "#64748b",
+      letterSpacing: "0.15em",
+      textTransform: "uppercase",
+      marginBottom: 4
+    }
+  }, "AQA A-Level Chemistry 7405 \u2014 Official Specification"), /*#__PURE__*/React.createElement("h1", {
+    style: {
+      margin: 0,
+      fontSize: "1.6em",
+      fontWeight: 700,
+      color: "#f8fafc",
+      letterSpacing: "-0.01em"
+    }
+  }, "All 12 Required Practicals"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#94a3b8",
+      fontSize: "0.82em",
+      marginTop: 5
+    }
+  }, "Apparatus \xB7 Method \xB7 Observations \xB7 Sources of error \xB7 Exam Q&A"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 10,
+      display: "flex",
+      gap: 6
+    }
+  }, [["all", "All (1–12)"], ["y12", "Year 12 (1–6)"], ["y13", "Year 13 (7–12)"]].map(([v, l]) => /*#__PURE__*/React.createElement("button", {
+    key: v,
+    onClick: () => setView(v),
+    style: {
+      background: view === v ? "rgba(255,255,255,0.1)" : "transparent",
+      border: "1px solid rgba(255,255,255,0.15)",
+      color: view === v ? "#f1f5f9" : "#64748b",
+      padding: "3px 11px",
+      borderRadius: 20,
+      cursor: "pointer",
+      fontSize: "0.76em",
+      fontWeight: view === v ? 700 : 400,
+      fontFamily: "Georgia,serif"
+    }
+  }, l)))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      overflowX: "auto",
+      borderBottom: "1px solid rgba(255,255,255,0.08)",
+      background: "#0d1117",
+      scrollbarWidth: "none"
+    }
+  }, yearFilter.map(p => /*#__PURE__*/React.createElement("button", {
+    key: p.id,
+    onClick: () => setActive(p.id),
+    style: {
+      background: active === p.id ? p.dark : "transparent",
+      border: "none",
+      borderBottom: active === p.id ? `2px solid ${p.color}` : "2px solid transparent",
+      color: active === p.id ? p.color : "#4b5563",
+      padding: "10px 13px",
+      cursor: "pointer",
+      fontFamily: "Georgia,serif",
+      fontSize: "0.75em",
+      fontWeight: active === p.id ? 700 : 500,
+      whiteSpace: "nowrap",
+      transition: "all 0.15s"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      marginRight: 4
+    }
+  }, p.emoji), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#64748b",
+      marginRight: 4
+    }
+  }, "RP", p.num), p.label))), practical && /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: 900,
+      margin: "0 auto",
+      padding: "24px 18px 70px"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      alignItems: "center",
+      gap: 10,
+      marginBottom: 8,
+      flexWrap: "wrap"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: 4,
+      height: 32,
+      background: practical.color,
+      borderRadius: 2,
+      flexShrink: 0
+    }
+  }), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      alignItems: "center",
+      gap: 8
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      background: `rgba(${hexRgb(practical.color)},0.15)`,
+      color: practical.color,
+      padding: "1px 8px",
+      borderRadius: 4,
+      fontSize: "0.72em",
+      fontWeight: 700
+    }
+  }, "RP", practical.num), /*#__PURE__*/React.createElement("span", {
+    style: {
+      background: practical.year === "Y12" ? "rgba(96,165,250,0.15)" : "rgba(167,139,250,0.15)",
+      color: practical.year === "Y12" ? "#60a5fa" : "#a78bfa",
+      padding: "1px 8px",
+      borderRadius: 4,
+      fontSize: "0.72em",
+      fontWeight: 700
+    }
+  }, practical.year)), /*#__PURE__*/React.createElement("h2", {
+    style: {
+      margin: "4px 0 0",
+      fontSize: "1.3em",
+      fontWeight: 700,
+      color: "#f8fafc"
+    }
+  }, practical.emoji, " ", practical.label))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: "#475569",
+      fontSize: "0.75em",
+      marginBottom: 20,
+      paddingLeft: 14
+    }
+  }, "You can update this practical's content with mark scheme answers \u2014 just ask."), content[practical.id]?.(practical.color)), /*#__PURE__*/React.createElement("div", {
+    style: {
+      borderTop: "1px solid rgba(255,255,255,0.07)",
+      padding: "12px 22px",
+      background: "#0d1117",
+      display: "flex",
+      gap: 14,
+      flexWrap: "wrap",
+      fontSize: "0.75em",
+      color: "#475569"
+    }
+  }, /*#__PURE__*/React.createElement("span", null, "Source: AQA Chemistry Specification 7405, Section 7.2 (Official)"), /*#__PURE__*/React.createElement("span", null, "\u2022"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#22c55e"
+    }
+  }, "\u2713 Content based on official AQA required practical list"), /*#__PURE__*/React.createElement("span", null, "\u2022"), /*#__PURE__*/React.createElement("span", null, "Add mark scheme answers at any time")));
+}
+
+    ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+  </script>
+</body>
+</html>
